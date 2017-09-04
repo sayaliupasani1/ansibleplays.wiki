@@ -11,3 +11,5 @@ Below command works to transfer the public key to your host/s via scp:
 `scp ~/.ssh/id_rsa.pub username@host_ip/domain_name:.ssh/authorized_keys`
 
 This will ensure that the control system can login to remote machines over ssh without providing passwords/passphrase.
+
+Note that you might have to deal with setting proper permissions/privileges to '.ssh' and 'authorized_keys'on your remote system in case it prompts you to input passphrase while trying to ssh.
