@@ -15,3 +15,24 @@ Or, using regex:
 Or, wildcard works:
 
 `$ ansible all -a "service networking restart" --limit "*.195"`
+
+**Manage Groups and Users**
+
+Module: group
+
+`$ ansible all -m group -a "name=test state=present"'
+
+Module: user
+
+' ansible all -m user -a "name=john group=test createhome=yes"`
+
+To create an ssh key for new user, you can use another parameter _generate_ssh_key=yes_.
+
+**Managing Directories and files**
+
+Module: file
+
+Create a directory:
+
+`$ ansible webservers -m file -a "dest=/etc/tmp/test mode 777 state=directory"'
+
