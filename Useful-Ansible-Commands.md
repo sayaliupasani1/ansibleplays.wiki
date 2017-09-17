@@ -36,3 +36,18 @@ Create a directory:
 
 `$ ansible webservers -m file -a "dest=/etc/tmp/test mode 777 state=directory"'
 
+**Run operations/commands in the background**
+
+Ansible provides you with a capability to run the commands in the background and ask Ansible to poll the status of process at regular intervals.
+
+`$ ansible all -B 3600 -P 5 -a "apt-get update"`
+
+-B: Maximum amount of time (in seconds) to complete the command. Ansible kills the process after this time span.
+-P: Amount of time to wait between polling the servers to get an update on the status. (Default: 15seconds)
+
+In cases wherein you would want to fire and forget the command, use high -B value and set polling interval as 0.
+
+`$ ansible webservers -s -B 3600 -P 0 -a "/path/script.sh"`
+
+In this case however, you won't be able to track the process using job ID.
+
